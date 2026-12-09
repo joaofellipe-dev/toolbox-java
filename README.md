@@ -33,7 +33,7 @@ curl --fail --form 'file=@imagem.png' http://localhost:8080/api/v1/conversions/i
 curl --fail --get --data-urlencode 'text=https://github.com/joaofellipe-dev' http://localhost:8080/api/v1/qrcodes --output qrcode.png
 ```
 
-Com a API em execução, a interface web também permite testar as duas operações e baixar os arquivos.
+Com a API em execução, abra [index.html](src/main/resources/templates/index.html) no navegador a partir do arquivo local para testar as duas operações e baixar os arquivos.
 
 ## Consultar a auditoria
 
@@ -42,6 +42,12 @@ A tabela `processing_audit` guarda o tipo da operação, o nome do arquivo ou re
 ```bash
 docker compose exec -T postgres psql -U postgres -d toolbox_db -c 'SELECT operation_type, duration_ms, status FROM processing_audit ORDER BY id DESC LIMIT 5;'
 ```
+
+Exemplo ilustrativo de um registro retornado pela consulta:
+
+| operation_type | duration_ms | status |
+| --- | ---: | --- |
+| IMAGE_TO_PDF | 42 | SUCCESS |
 
 ## Rodar os testes
 
